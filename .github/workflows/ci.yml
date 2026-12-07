@@ -16,6 +16,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/verify_app_branding.py
+      - name: Verify feature acceptance ledger
+        run: |
+          python scripts/verify_feature_ledger.py
+          python -m unittest discover -s scripts -p test_verify_feature_ledger.py -v
+      - name: Verify Android account-preservation preflight
+        shell: pwsh
+        run: ./scripts/test_android_acceptance_preflight.ps1
       - uses: subosito/flutter-action@v2
         with:
           # Pinned to match local dev SDK. Update BOTH files when bumping.

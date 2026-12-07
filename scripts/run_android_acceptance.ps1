@@ -5,6 +5,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'android_acceptance_preflight.ps1')
 $repo = Split-Path -Parent $PSScriptRoot
 $adb = Join-Path $repo '.android-sdk/platform-tools/adb.exe'
 $flutter = 'D:/flutter/bin/flutter.bat'
@@ -18,9 +19,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $repo $Test))) { throw 'Integration 
 
 Push-Location $repo
 try {
-    $present = & $adb -s $Device shell pm list packages -u $expected
-    if ($LASTEXITCODE -ne 0) { throw 'Could not check installed packages.' }
-    if ($present -contains "package:$expected") { throw "Refusing to use existing package $expected; select a fresh instance." }
+    Assert-AndroidAcceptancePackageAbsent -Adb $adb -Device $Device -Package $expected
     $env:CHHAYA_ACCEPTANCE_INSTANCE = $Instance
     & $flutter build apk --debug
     if ($LASTEXITCODE -ne 0) { throw 'Acceptance APK build failed.' }

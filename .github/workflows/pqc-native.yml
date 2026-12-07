@@ -38,5 +38,20 @@ jobs:
       - name: Run FIPS KAT and failure checks
         run: ctest --test-dir build/pqc-host --output-on-failure
       - name: Run AWS-LC ML-DSA ACVP known-answer tests
-        working-directory: build/pqc-host/lc/source/aws-lc
-        run: ../../../awslc/crypto/crypto_test --gtest_filter='*ACVPSigVer*'
+        run: |
+          source_dir="$GITHUB_WORKSPACE/build/pqc-host/lc/source/aws-lc"
+          test_binary="$GITHUB_WORKSPACE/build/pqc-host/awslc/crypto/crypto_test"
+          test -f "$source_dir/CMakeLists.txt"
+          test -x "$test_binary"
+          cd "$source_dir"
+          "$test_binary" --gtest_filter='*ACVPSigVer*' --gtest_output="xml:$RUNNER_TEMP/chhaya-mldsa-kat.xml"
+          python - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          report = ET.parse(Path(os.environ['RUNNER_TEMP']) / 'chhaya-mldsa-kat.xml').getroot()
+          cases = list(report.iter('testcase'))
+          assert cases and all(case.get('status') == 'run' and case.get('result') == 'completed' for case in cases), 'ML-DSA filter must execute tests, not an empty or skipped suite'
+          assert not list(report.iter('failure')) and not list(report.iter('error')), 'ML-DSA known-answer tests failed'
+          print(f'ML-DSA known-answer tests verified: {len(cases)} executed')
+          PY

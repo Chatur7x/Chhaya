@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "Chhaya current implementation token inventory",
+  "date": "2026-12-07",
+  "status": "source inventory; not a shipped tri-theme redesign or acceptance result",
+  "sources": [
+    "lib/ui/theme/chhaya_colors.dart",
+    "lib/ui/theme/chhaya_theme.dart",
+    "lib/ui/theme/chhaya_palette.dart",
+    "lib/ui/theme/chhaya_typography.dart",
+    "lib/ui/theme/chhaya_spacing.dart",
+    "lib/ui/theme/chhaya_radius.dart",
+    "lib/ui/theme/chhaya_elevation.dart",
+    "lib/ui/theme/chhaya_motion.dart"
+  ],
+  "appearancePreferences": [
+    "light",
+    "dark",
+    "system"
+  ],
+  "light": {
+    "accent": "#A84D34",
+    "decorativeCoral": "#D97757",
+    "accentContainer": "#F5E5DD",
+    "background": "#F5F4EF",
+    "surfaceLow": "#FAF9F5",
+    "surfaceHigh": "#FFFFFF",
+    "onSurface": "#1F1E1B",
+    "secondaryText": "#3D3B36",
+    "mutedText": "#6B6862",
+    "sentBubble": "#A84D34",
+    "sentBubbleText": "#FFFFFF",
+    "receivedBubble": "#FFFFFF",
+    "receivedBubbleText": "#1F1E1B",
+    "success": "#3E6B43",
+    "warning": "#825B15",
+    "error": "#A84D34",
+    "info": "#46677D"
+  },
+  "activeDark": {
+    "accent": "#F0A38B",
+    "onAccent": "#2D1912",
+    "accentContainer": "#45302A",
+    "background": "#181918",
+    "surfaceLow": "#20211F",
+    "surface": "#292A27",
+    "surfaceHigh": "#30312D",
+    "surfaceHighest": "#353631",
+    "onSurface": "#F2EFE8",
+    "secondaryText": "#D1CCC1",
+    "outline": "#66665E",
+    "outlineVariant": "#46473F",
+    "success": "#A4CEA2",
+    "warning": "#E8C37E",
+    "error": "#FFB4A5",
+    "info": "#A9CADD"
+  },
+  "typography": {
+    "bodyNonApple": "Inter",
+    "bodyApple": "CupertinoSystemText",
+    "largeInterfaceApple": "CupertinoSystemDisplay",
+    "appleDisplayThresholdPx": 20,
+    "brandDisplay": "DepartureMono",
+    "displayXlPx": 44,
+    "displayLPx": 33,
+    "headlinePx": 22,
+    "titlePx": 18,
+    "bodyLargePx": 17,
+    "bodyPx": 14,
+    "policy": "Use system Apple faces only on Apple platforms; do not bundle proprietary font, emoji or SF Symbols files without license verification. Retain licensed cross-platform alternatives."
+  },
+  "spacingPx": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    48,
+    64
+  ],
+  "radiusPx": {
+    "small": 8,
+    "medium": 12,
+    "card": 16,
+    "sheet": 20,
+    "pill": 9999
+  },
+  "elevation": {
+    "subtle": {
+      "color": "#1F1E1B",
+      "alpha": 0.08,
+      "blurPx": 12,
+      "offsetPx": [
+        0,
+        4
+      ]
+    },
+    "card": {
+      "color": "#1F1E1B",
+      "alpha": 0.1,
+      "blurPx": 20,
+      "offsetPx": [
+        0,
+        8
+      ]
+    },
+    "notification": {
+      "color": "#1F1E1B",
+      "alpha": 0.12,
+      "blurPx": 24,
+      "offsetPx": [
+        0,
+        8
+      ]
+    }
+  },
+  "motion": {
+    "springStandard": {
+      "mass": 1,
+      "stiffness": 170,
+      "damping": 26
+    },
+    "springMomentum": {
+      "mass": 1,
+      "stiffness": 170,
+      "damping": 20.8
+    },
+    "springSheet": {
+      "mass": 1,
+      "stiffness": 220,
+      "damping": 23.7
+    },
+    "messageEntrance": {
+      "durationMs": 360,
+      "curve": "easeOutBack",
+      "translateYPx": 10,
+      "startScale": 0.96
+    },
+    "pressScale": 0.97,
+    "replyThresholdPx": 64,
+    "reducedMotion": "Shared ChhayaMotion policy disables custom motion for disableAnimations or accessibleNavigation, including PressableScale."
+  },
+  "layout": {
+    "navigationRailBreakpointPx": 720,
+    "homeMaxContentWidthPx": 880,
+    "sheetMaxWidthPx": 640
+  },
+  "requestedButNotImplementedByThisInventory": [
+    "Contextual blue/green accent synthesis",
+    "Specular layered glass system",
+    "Frosted navigation with actual icon morphing",
+    "Complete grouped bubble tails and voice waveform parity",
+    "Flutter interactive component showcase",
+    "Device screenshot and frame-timing acceptance",
+    "Native accessibility acceptance"
+  ],
+  "glassCard": {
+    "blurSigmaPx": 24,
+    "defaultSurfaceAlpha": 0.88,
+    "clip": "rounded rectangle",
+    "opaqueFallback": [
+      "highContrast",
+      "disableAnimations",
+      "accessibleNavigation",
+      "blurSigma == 0"
+    ],
+    "scope": "existing profile card, not full layered glass/navigation system"
+  }
+}

@@ -8,7 +8,7 @@ import 'package:chaaya/ui/theme/chhaya_theme.dart';
 /// - Press scales to 0.97 over 100ms; release springs back with a
 ///   critically-damped spring from the CURRENT on-screen value, so a
 ///   re-press mid-release never jumps (interruptible).
-/// - Reduced motion: no scale, haptic only.
+/// - Reduced motion or accessible navigation: no scale motion or haptics.
 class PressableScale extends StatefulWidget {
   final Widget child;
   final VoidCallback? onTap;
@@ -42,9 +42,10 @@ class _PressableScaleState extends State<PressableScale>
       vsync: this,
       duration: ChhayaAnimation.instant,
     );
-    _scale = Tween<double>(begin: 1.0, end: widget.pressedScale).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOut),
-    );
+    _scale = Tween<double>(
+      begin: 1.0,
+      end: widget.pressedScale,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
   }
 
   @override
@@ -56,7 +57,8 @@ class _PressableScaleState extends State<PressableScale>
   void _pressDown() {
     if (_pressed) return;
     _pressed = true;
-    if (widget.haptic && !MediaQuery.of(context).disableAnimations) {
+    if (ChhayaMotion.reduced(context)) return;
+    if (widget.haptic) {
       ChhayaHaptics.light();
     }
     // Animate from the live presentation value — interruptible (§3).
@@ -73,6 +75,10 @@ class _PressableScaleState extends State<PressableScale>
     _pressed = false;
     // Spring back from wherever the press animation currently is.
     _controller.stop();
+    if (ChhayaMotion.reduced(context)) {
+      _controller.value = 0.0;
+      return;
+    }
     _controller.animateBack(
       0.0,
       duration: ChhayaAnimation.normal,
@@ -81,7 +87,7 @@ class _PressableScaleState extends State<PressableScale>
   }
 
   double get _effectiveScale {
-    if (MediaQuery.of(context).disableAnimations) return 1.0;
+    if (ChhayaMotion.reduced(context)) return 1.0;
     return _scale.value;
   }
 
@@ -98,10 +104,7 @@ class _PressableScaleState extends State<PressableScale>
       child: AnimatedBuilder(
         animation: _controller,
         builder: (context, child) {
-          return Transform.scale(
-            scale: _effectiveScale,
-            child: child,
-          );
+          return Transform.scale(scale: _effectiveScale, child: child);
         },
         child: widget.child,
       ),
@@ -138,8 +141,6 @@ class SpringBack {
     double decelerationRate = 0.998,
   }) {
     return current +
-        (releaseVelocity / 1000) *
-            decelerationRate /
-            (1 - decelerationRate);
+        (releaseVelocity / 1000) * decelerationRate / (1 - decelerationRate);
   }
 }
